@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CURSUS — Campus (jeu 2D)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <span class="brand">CUR<b>·</b>SUS</span>
+  <span class="chip" id="whoChip">—</span>
+  <span class="chip mono" id="dayChip">JOUR 1</span>
+  <div class="ap" id="ap"></div>
+  <button id="releveBtn">RELEVÉ</button>
+  <div class="gauges">
+    <div class="g"><div class="l"><span>ÉN</span><b id="v-en">0</b></div><div class="bar b-en"><i id="i-en"></i></div></div>
+    <div class="g"><div class="l"><span>MOR</span><b id="v-mo">0</b></div><div class="bar b-mo"><i id="i-mo"></i></div></div>
+    <div class="g"><div class="l"><span>INT</span><b id="v-in">0</b></div><div class="bar b-in"><i id="i-in"></i></div></div>
+    <div class="money" id="money">0 <small>FCFA</small></div>
+  </div>
+</div>
+
+<div id="banner"></div>
+<div id="prompt"></div>
+
+<div id="touch">
+  <div class="grp"><div class="tb" id="tL">◀</div><div class="tb" id="tR">▶</div></div>
+  <div class="grp"><div class="tb act" id="tA">ENTRER</div></div>
+</div>
+
+<div id="toasts"></div>
+
+<!-- SETUP -->
+<div class="overlay on" id="setup"><div class="wrap">
+  <div class="bigt">CUR<b>·</b>SUS</div>
+  <div class="tagl">Campus · Aventure étudiante 2D</div>
+  <div class="datum"></div>
+  <div class="steph">01 — CHOISIS TA FILIÈRE</div>
+  <div class="fgrid" id="fgrid"></div>
+  <div class="steph">02 — TON PERSONNAGE</div>
+  <div class="agrid" id="agrid"></div>
+  <input id="name" maxlength="16" placeholder="Ton prénom…" autocomplete="off">
+  <div class="center"><button class="btn" id="startBtn" disabled>Entrer sur le campus →</button></div>
+  <div class="hint">Déplacement : ← → (ou A/D). Entrer dans un bâtiment : Espace / ↑ / E. Sur mobile : boutons en bas.</div>
+  <div class="foot">2 SEMESTRES · PLUSIEURS MATIÈRES · ÉVÉNEMENTS ALÉATOIRES · QUIZ PAR FILIÈRE</div>
+</div></div>
+
+<!-- MODAL -->
+<div class="overlay" id="modal"><div class="card">
+  <div class="exprog" id="mProg"></div>
+  <div class="mhead"><div class="mportrait" id="mPortrait"></div><div><div class="kicker" id="mKicker"></div><h2 id="mTitle"></h2></div></div>
+  <div class="mbody" id="mBody"></div>
+  <div class="qfb" id="mFb"></div>
+  <div class="choices" id="mChoices"></div>
+</div></div>
+
+<!-- RELEVE -->
+<div class="overlay" id="releve"><div class="card">
+  <div class="mhead"><div><div class="kicker">DOSSIER</div><h2>Relevé de notes</h2></div></div>
+  <div id="subjects"></div>
+  <div class="choices"><button class="choice" id="releveClose"><span class="ck">×</span>Fermer</button></div>
+</div></div>
+
+<!-- END -->
+<div class="overlay" id="end"><div class="card">
+  <div class="kicker center" style="padding-top:6px">PROCÈS-VERBAL DE FIN D'ANNÉE</div>
+  <div class="grade center" id="eGrade" style="margin-top:10px">—</div>
+  <div class="eline"></div>
+  <div id="eBody"></div>
+  <div class="recap" id="eRecap"></div>
+  <div class="center"><button class="btn" id="replayBtn">Nouvelle année ↺</button></div>
+</div></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
